@@ -1,42 +1,10 @@
 package com.akiromusic.nbconv;
 
-import com.akiromusic.nbconv.nbt.NbtException;
-import com.akiromusic.nbconv.nbt.NbtLongStringRewriter;
-import com.akiromusic.nbconv.nbt.NbtReader;
-import com.akiromusic.nbconv.nbt.Tag;
-import org.iq80.leveldb.DB;
-import org.iq80.leveldb.DBIterator;
-import org.iq80.leveldb.Options;
-import org.iq80.leveldb.impl.Iq80DBFactory;
-import org.iq80.leveldb.table.BloomFilterPolicy;
-
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
 
-/**
- * Command line entry point.
- * <p>
- * Subcommands:
- * <ul>
- *   <li>{@code decrypt <world>} — strip NetEase encryption from a copied world folder in place.</li>
- *   <li>{@code verify <world>} — report whether a world folder is encrypted and whether its
- *       LevelDB opens cleanly.</li>
- *   <li>{@code fix <world>} — repair NetEase player NBT long strings and regroup legacy entity
- *       records into per-chunk records.</li>
- * </ul>
- */
 public final class Main {
     public static void main(String[] args) {
         try {
